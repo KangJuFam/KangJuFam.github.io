@@ -49,7 +49,7 @@
   <li>인터넷 접근(<code>INTERNET</code>) — 광고, 광고 동의 확인, 이용 통계에만 쓰입니다.</li>
   <li>광고 ID(<code>AD_ID</code>) — AdMob 광고에 쓰입니다(3장). 이용 통계에는 쓰지 않습니다(4장).</li>
   <li>진동(<code>VIBRATE</code>) — 놀이 중 진동에 씁니다. 설정에서 끌 수 있습니다.</li>
-  <li>광고 SDK 가 자동으로 넣는 권한 — 네트워크 상태 확인, Android 광고 서비스(광고 ID · 기여 분석 · 관심 주제), 백그라운드 작업 유지.</li>
+  <li>광고 SDK 가 자동으로 넣는 권한 — 네트워크 상태 확인, Android 광고 서비스(광고 ID · 기여 분석 · 관심 주제), 백그라운드 작업 유지. 이용 통계 SDK 가 넣는 Google Play 설치 출처 확인(<code>BIND_GET_INSTALL_REFERRER_SERVICE</code> — 앱을 어디에서 설치했는지만 알려 주며 개인 식별 정보는 없습니다).</li>
 </ul>
 <p>카메라·위치·연락처·저장소 권한은 요청하지 않습니다.</p>
 
@@ -114,7 +114,7 @@
 <p>The following are kept in the app's private storage: for each level, the changes you have found, your time and play time, wrong taps and where you tapped, peeks and what you found after each, taps made while viewing, hints left and hints used, the spots a hint pointed at and your shortest time (so you can resume, compare and be shown guidance); the level you were last playing, which levels are unlocked (including ones opened early by watching a rewarded ad) and the hints to add to your next level; your sound, vibration and language settings; the number of levels finished since install and the date of first launch; the values used to decide when to show the Google Play rating card (levels finished, times shown, date last shown) and when the app last checked for a new version (so you are not asked too often). The file holding these values is never sent anywhere (what is sent as usage statistics is in section 4) and is removed when you uninstall the app or clear its data in device settings. On devices with Android Auto Backup turned on, these values may be included in your Google account backup.</p>
 
 <h3>2. Permissions</h3>
-<p><code>INTERNET</code> (for ads, ad consent and usage statistics only), <code>AD_ID</code> (for AdMob ads; not used for usage statistics), <code>VIBRATE</code> (vibration during play; can be turned off in Settings) and permissions the ads SDK adds automatically (network state; Android ad services: advertising ID, attribution, topics; background work). No camera, location, contacts or storage permissions are requested.</p>
+<p><code>INTERNET</code> (for ads, ad consent and usage statistics only), <code>AD_ID</code> (for AdMob ads; not used for usage statistics), <code>VIBRATE</code> (vibration during play; can be turned off in Settings) and permissions the ads SDK adds automatically (network state; Android ad services: advertising ID, attribution, topics; background work) and the Google Play install referrer the usage statistics SDK adds (<code>BIND_GET_INSTALL_REFERRER_SERVICE</code> — only tells where the app was installed from, no personal identifiers). No camera, location, contacts or storage permissions are requested.</p>
 
 <h3>3. Advertising — Google AdMob</h3>
 <p>The app is free and ad-supported. Ads are provided by Google LLC's AdMob and appear in these places: a banner below the puzzle; an occasional full-screen ad after a level ends (before the result screen) — never while you are searching for changes; an occasional app-open ad when you come back to the app from another app; and rewarded ads that you choose to watch to get a hint, to open a locked level early or to get hints for the next level.</p>
