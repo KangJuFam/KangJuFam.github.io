@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>개인정보처리방침 — 강주팸 깜빡! 뭐가 바뀌었지 (KangJuFam: What Changed?)</title>
+<meta name="description" content="강주팸 깜빡! 뭐가 바뀌었지(KangJuFam: What Changed?) 안드로이드 앱 개인정보처리방침. 계정 없음, 개인정보 수집 없음, 광고는 Google AdMob, 이용 통계는 Google Analytics for Firebase." />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<main>
+
+<nav class="topnav">
+  <a href="../index.html">개요</a>
+  <a href="privacy.html" class="here">강주팸 깜빡 · 개인정보처리방침</a>
+</nav>
+
+<h1>개인정보처리방침</h1>
+<p class="lede">
+  강주팸 깜빡! 뭐가 바뀌었지 (KangJuFam: What Changed?) — Android 앱 · 패키지 <code>com.kangjufamily.whatchanged</code><br />
+  개발자 KangJuFamily (운영 강주팸 스튜디오 · KangJuFam Studio) · 시행일 2026-12-02
+</p>
+
+<div class="callout">
+  <p>
+    <strong>이 앱은 자체 회원가입·로그인이 없고, 이름·이메일·전화번호 등 개인 식별 정보를 수집하지 않습니다.</strong>
+    앱이 개발자 서버로 보내는 데이터는 없고, 앱 안 결제도 없습니다. 광고 표시를 위해 Google AdMob SDK 가, 이용 통계를 위해 Google Analytics for Firebase SDK 가 동작하며,
+    그 SDK 들이 처리하는 정보는 아래 3장 · 4장에 적었습니다.
+  </p>
+</div>
+
+<h2>1. 앱이 기기 안에만 저장하는 것</h2>
+<ul>
+  <li>다음 값은 기기 내부의 앱 전용 저장소에만 저장됩니다.
+    <ul>
+      <li>판마다 찾은 바뀐 곳, 걸린 시간과 놀이한 시간, 오답 수와 오답을 누른 자리, 다시 보기 수와 그 뒤 찾은 수, 보기 중에 누른 수, 남은 힌트와 쓴 힌트 수, 힌트가 가리킨 곳, 그 판의 가장 짧은 기록(이어 하기 · 기록 보여 주기 · 안내 표시를 위해)</li>
+      <li>마지막으로 하던 판, 열린 판(보상형 광고로 먼저 연 판 포함)과 다음 판에 얹을 힌트 수</li>
+      <li>소리 · 진동 · 언어 설정</li>
+      <li>설치 뒤 끝낸 판 수와 처음 실행한 날짜</li>
+      <li>Google Play 평가 카드를 띄울지 정하는 데 쓰는 값(끝낸 판 수 · 띄운 횟수 · 마지막으로 띄운 날짜)과 새 버전을 마지막으로 확인한 시각(같은 사용자에게 너무 자주 묻지 않기 위해)</li>
+    </ul>
+  </li>
+  <li>이 값들은 앱을 삭제하거나 기기 설정에서 이 앱의 데이터를 지우면 함께 지워집니다. 이 값들을 모은 저장 파일 자체는 외부로 전송되지 않습니다(이용 통계로 보내는 값은 4장).</li>
+  <li>Android 자동 백업이 켜진 기기에서는 이 값들이 사용자의 Google 계정 백업에 함께 포함될 수 있습니다.</li>
+</ul>
+
+<h2>2. 앱이 요구하는 권한</h2>
+<ul>
+  <li>인터넷 접근(<code>INTERNET</code>) — 광고, 광고 동의 확인, 이용 통계에만 쓰입니다.</li>
+  <li>광고 ID(<code>AD_ID</code>) — AdMob 광고에 쓰입니다(3장). 이용 통계에는 쓰지 않습니다(4장).</li>
+  <li>진동(<code>VIBRATE</code>) — 놀이 중 진동에 씁니다. 설정에서 끌 수 있습니다.</li>
+  <li>광고 SDK 가 자동으로 넣는 권한 — 네트워크 상태 확인, Android 광고 서비스(광고 ID · 기여 분석 · 관심 주제), 백그라운드 작업 유지.</li>
+</ul>
+<p>카메라·위치·연락처·저장소 권한은 요청하지 않습니다.</p>
+
+<h2>3. 광고 — Google AdMob</h2>
+<p>
+  이 앱은 무료이며 광고로 운영됩니다. 광고는 Google LLC 의 <strong>AdMob</strong> 이 제공하며 다음 자리에 나옵니다.
+</p>
+<ul>
+  <li>퍼즐 화면 아래의 배너 광고</li>
+  <li>판을 끝낸 뒤 결과 화면이 뜨기 전에 가끔 나오는 전면 광고. 사용자가 바뀐 곳을 찾고 있는 동안에는 나오지 않습니다</li>
+  <li>다른 앱을 쓰다가 이 앱으로 돌아올 때 가끔 나오는 앱 오프닝 광고</li>
+  <li>사용자가 직접 눌러서 보는 보상형 광고 — 힌트 받기, 잠긴 판 먼저 열기, 다음 판 힌트 받기</li>
+</ul>
+<p>
+  AdMob SDK 는 광고를 고르고 부정 클릭을 막기 위해 다음을 처리할 수 있습니다.
+</p>
+<ul>
+  <li>광고 ID (Android Advertising ID) — 기기 설정에서 재설정하거나 맞춤 광고를 끌 수 있습니다</li>
+  <li>기기 정보 (모델, OS 버전, 언어, 화면 크기), IP 주소로 추정한 대략적인 위치, 앱 사용 이벤트(광고 노출·클릭), 비정상 종료·성능 진단 정보</li>
+</ul>
+<p>
+  이 정보는 Google 이 자사 개인정보처리방침에 따라 처리합니다:
+  <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a> ·
+  <a href="https://policies.google.com/technologies/ads">Google 의 광고 기술</a>.
+  개발자는 이 정보에 접근하지 않으며, 별도로 보관하지 않습니다.
+</p>
+<p>맞춤 광고를 원하지 않으면 기기 설정의 광고 메뉴(기기마다 이름이 다를 수 있음)에서 광고 ID 를 재설정하거나 삭제하면 됩니다. 유럽 경제 지역 등 동의가 필요한 지역에서는 앱이 처음 켜질 때 동의 창을 띄우고, 설정의 「광고 동의 다시 고르기」 로 언제든 바꿀 수 있습니다.</p>
+
+<h2>4. 제3자 제공 · 이용 통계</h2>
+<p>앱에 포함된 Google AdMob SDK 가 3장의 정보를 Google 에 전송합니다. 개발자가 직접 수집·보관하거나 제3자에게 제공하는 개인정보는 없습니다.</p>
+<p><strong>이용 통계 — Google Analytics for Firebase.</strong> 어느 판이 어렵고 어느 화면에서 게임을 그만두는지 알아 고치기 위해, 앱은 다음을 Google LLC 의 Google Analytics for Firebase 로 보냅니다: 판의 시작 · 완성 · 중간에 그만둔 것(판 번호 · 난이도 · 어디에서 열었는지 · 처음인지 · 걸린 시간 · 오답 수 · 쓴 힌트 수 · 찾은 비율), 힌트를 쓴 것, 보상형 광고 버튼이 보인 자리, 광고가 뜰 차례였던 자리와 끝까지 봤는지, 광고에서 생긴 수익 정보(광고 단위 이름 · 형식 · 금액), 앱을 벗어난 화면과 이용 시간, 그리고 함께 붙는 앱 버전 · 지금까지 끝낸 판 수. 이와 함께 SDK 가 무작위로 만든 앱 설치 식별자, 기기 정보(모델 · OS 버전 · 언어 · 앱 버전), IP 주소로 추정한 대략적인 지역을 자동으로 처리합니다. 이름 · 연락처 · 사용자가 쓴 글 · 화면에서 누른 자리는 보내지 않습니다. 이 통계에는 광고 ID 를 쓰지 않고, 광고에 이용하지 않습니다. 개발자는 이 통계를 모아서 보며 누구인지 알아볼 수 없고, 개별 이용 기록은 최대 14개월 뒤 지워집니다. 유럽 경제 지역 · 영국 · 스위스처럼 동의가 필요한 지역에서는 이 통계를 끕니다. 통계를 원하지 않으면 앱을 삭제하거나 9장의 연락처로 알려 주십시오. Google 이 데이터를 처리하는 방식: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+<p><strong>기록 공유.</strong> 신기록 결과 화면에서 기록 공유 버튼을 누르면 휴대폰의 공유 창이 열립니다. 앱 이름 · 판 번호 · 걸린 시간을 적은 문장과 스토어 링크를 사용자가 고른 앱으로 보내며, 개발자는 그 내용을 받거나 저장하지 않습니다. 링크 끝에는 공유로 열렸음을 나타내는 표시(utm)가 붙으며, 이름 · 기기 정보는 들어 있지 않습니다.</p>
+<p>신기록 결과 화면 등에서 가끔 Google Play 의 평가 카드(인앱 평가)가 뜰 수 있습니다. 별점과 리뷰는 Google Play 에 직접 남으며 Google Play 의 정책에 따라 처리 · 공개됩니다. 앱은 별점 · 리뷰 내용이나 평가를 남겼는지 여부를 받지 않습니다.</p>
+<p>새 버전이 나오면 Google Play 의 업데이트 안내 창(인앱 업데이트)이 뜰 수 있습니다. 업데이트가 있는지 확인하고 내려받는 일은 Google Play 가 Google Play 의 정책에 따라 처리하며, 앱은 그 과정의 정보를 따로 모으거나 보내지 않습니다.</p>
+
+<h2>5. 아동</h2>
+<p>
+  이 앱은 아동을 주 대상으로 만들지 않았으며 아동에게서 의도적으로 정보를 수집하지 않습니다. 광고는 모든 연령에 맞는 등급(G)으로만 요청합니다.
+  만 14세 미만 아동의 정보가 수집되었다고 판단되면 아래 연락처로 알려 주십시오. 즉시 조치하겠습니다.
+</p>
+
+<h2>6. 데이터 삭제</h2>
+<p>앱을 삭제하거나 기기 설정 → 앱 → 이 앱 → 저장공간에서 데이터를 지우면(기기마다 메뉴 이름이 다를 수 있음) 기기 안의 모든 데이터(1장)가 지워집니다. 개발자 쪽에 남는 개인정보가 없으므로 별도의 삭제 요청 절차가 필요하지 않습니다. 이용 통계(4장)는 누구의 것인지 알 수 없는 형태로 Google Analytics 에 최대 14개월 남으며, 앱을 삭제하면 설치 식별자가 새로 만들어져 이어지지 않습니다.</p>
+
+<h2>7. 변경</h2>
+<p>이 문서가 바뀌면 이 페이지에 새 시행일과 함께 게시합니다.</p>
+
+<h2>8. 글꼴</h2>
+<p>이 앱의 글자는 Gowun Dodum(The Gowun Dodum Project Authors), Jua(The Jua Project Authors), Noto Sans KR(Copyright 2014-2021 Adobe)을 줄인 글꼴로 그립니다(태국어 등 일부 글자는 기기의 글꼴). 이 글꼴들은 SIL Open Font License 1.1(<a href="https://openfontlicense.org">https://openfontlicense.org</a>)을 따릅니다. 라이선스 전문은 앱 안에 함께 들어 있습니다.</p>
+
+<h2>9. 문의</h2>
+<p>KangJuFamily (강주팸 스튜디오 · KangJuFam Studio) · <a href="mailto:kangjufam.studio@gmail.com">kangjufam.studio@gmail.com</a></p>
+
+<hr />
+
+<h2 style="border-top:none;padding-top:0">Privacy Policy (English)</h2>
+<p class="lede">KangJuFam: What Changed? — Android app · package <code>com.kangjufamily.whatchanged</code> · Developer KangJuFamily (operated by KangJuFam Studio) · Effective 2026-12-02</p>
+
+<p><strong>This app has no account or sign-in of its own and does not collect any personally identifiable information</strong> (name, e-mail, phone number, etc.). The app sends nothing to any developer server and has no in-app purchases. Ads are served by the Google AdMob SDK and usage statistics are collected by the Google Analytics for Firebase SDK; what those SDKs process is described in sections 3 and 4.</p>
+
+<h3>1. Data stored only on your device</h3>
+<p>The following are kept in the app's private storage: for each level, the changes you have found, your time and play time, wrong taps and where you tapped, peeks and what you found after each, taps made while viewing, hints left and hints used, the spots a hint pointed at and your shortest time (so you can resume, compare and be shown guidance); the level you were last playing, which levels are unlocked (including ones opened early by watching a rewarded ad) and the hints to add to your next level; your sound, vibration and language settings; the number of levels finished since install and the date of first launch; the values used to decide when to show the Google Play rating card (levels finished, times shown, date last shown) and when the app last checked for a new version (so you are not asked too often). The file holding these values is never sent anywhere (what is sent as usage statistics is in section 4) and is removed when you uninstall the app or clear its data in device settings. On devices with Android Auto Backup turned on, these values may be included in your Google account backup.</p>
+
+<h3>2. Permissions</h3>
+<p><code>INTERNET</code> (for ads, ad consent and usage statistics only), <code>AD_ID</code> (for AdMob ads; not used for usage statistics), <code>VIBRATE</code> (vibration during play; can be turned off in Settings) and permissions the ads SDK adds automatically (network state; Android ad services: advertising ID, attribution, topics; background work). No camera, location, contacts or storage permissions are requested.</p>
+
+<h3>3. Advertising — Google AdMob</h3>
+<p>The app is free and ad-supported. Ads are provided by Google LLC's AdMob and appear in these places: a banner below the puzzle; an occasional full-screen ad after a level ends (before the result screen) — never while you are searching for changes; an occasional app-open ad when you come back to the app from another app; and rewarded ads that you choose to watch to get a hint, to open a locked level early or to get hints for the next level.</p>
+<p>To select ads and prevent fraud the AdMob SDK may process the Android Advertising ID (which you can reset or opt out of in device settings), device information (model, OS version, language, screen size), an approximate location inferred from the IP address, ad events (impressions, clicks) and crash/performance diagnostics. Google handles this data under its own policies: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/ads">How Google uses information from ads</a>. The developer does not access or retain this data.</p>
+<p>To limit personalised ads, reset or delete your advertising ID from the Ads menu in your device settings (the name varies by device). In regions that require consent (such as the EEA) a consent form is shown on first launch and can be changed at any time with "Change ad consent" in Settings.</p>
+
+<h3>4. Third parties and usage statistics</h3>
+<p>The Google AdMob SDK included in the app sends the data in section 3 to Google. The developer itself collects, retains or shares no personal data.</p>
+<p><strong>Usage statistics — Google Analytics for Firebase.</strong> To learn which levels are hard and where players stop playing, the app sends the following to Google Analytics for Firebase, provided by Google LLC: the start, completion and early exit of each level (level number, difficulty, where you opened it from, whether it was the first time, time, wrong taps, hints used, share of changes found); use of hints; where a rewarded-ad button was shown; where an ad was due and whether it was watched to the end; ad revenue information (ad unit name, format and amount); the screen you left from with the time spent; and, attached to these, the app version and the number of levels finished so far. Along with these, the SDK automatically processes a randomly generated app-installation identifier, device information (model, OS version, language, app version) and an approximate region inferred from the IP address. Names, contact details, anything you type and the spots you tap are never sent. These statistics do not use the advertising ID and are not used for advertising. The developer sees them only in aggregate and cannot identify you; individual usage records are deleted after at most 14 months. In regions that require consent (such as the EEA, the UK and Switzerland) these statistics are turned off. If you do not want them, uninstall the app or contact us (section 9). How Google handles the data: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+<p><strong>Sharing a record.</strong> Tapping the share button on a new-record result screen opens your phone's share sheet. A sentence with the app name, level number and your time, plus a store link, is sent to the app you choose; the developer does not receive or store that content. The link ends with a marker (utm) showing it was opened from a share; it carries no name or device information.</p>
+<p>The app may occasionally show Google Play's in-app rating card, for example on a new-record result screen. Ratings and reviews go directly to Google Play and are handled and published under Google Play's policies. The app does not receive your rating, your review text or whether you left one.</p>
+<p>When a new version is available, Google Play's update prompt (in-app updates) may appear. Checking for and downloading updates is handled by Google Play under Google Play's policies; the app does not collect or send any information from that process.</p>
+
+<h3>5. Children</h3>
+<p>The app is not directed at children, and no information is knowingly collected from children. Ads are requested only at a rating suitable for all ages (G). If you believe a child under 14 has provided data, contact us and it will be addressed immediately.</p>
+
+<h3>6. Deletion</h3>
+<p>Uninstalling the app, or clearing its data in device settings (Settings → Apps → this app → Storage; names vary by device), removes all on-device data. No personal data exists on the developer's side, so no separate deletion request is needed. Usage statistics (section 4) remain in Google Analytics for at most 14 months in a form that does not identify you, and uninstalling the app discards the installation identifier so later data is not linked.</p>
+
+<h3>7. Changes</h3>
+<p>Updates are posted on this page with a new effective date.</p>
+
+<h3>8. Fonts</h3>
+<p>Text in this app is drawn with subsets of Gowun Dodum (The Gowun Dodum Project Authors), Jua (The Jua Project Authors) and Noto Sans KR (Copyright 2014-2021 Adobe) — some characters, such as Thai, use your device's fonts. These fonts are licensed under the SIL Open Font License 1.1 (<a href="https://openfontlicense.org">https://openfontlicense.org</a>). The full license texts ship inside the app.</p>
+
+<h3>9. Contact</h3>
+<p>KangJuFamily (강주팸 스튜디오 · KangJuFam Studio) · <a href="mailto:kangjufam.studio@gmail.com">kangjufam.studio@gmail.com</a></p>
+
+</main>
+</body>
+</html>
