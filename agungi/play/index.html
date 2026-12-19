@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#201410">
+<title>할머니집 아궁이</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160e0d;color:#ffead0;overscroll-behavior:none}
+body,button{font:500 16px/1.5 system-ui,sans-serif}
+body{display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{width:min(100%,177.7778vh);aspect-ratio:16/9;position:relative;max-height:100%}
+@supports(height:100dvh){
+  body{height:100dvh}
+  main{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9))}
+}
+canvas{display:block;width:100%;height:100%;background:#241510;outline:none;touch-action:none}
+section,aside{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 80%,#66341f,#311c16 47%,#1f1210 95%);text-align:center}
+h1{font:700 clamp(24px,4vw,56px)/1.2 Georgia,"Batang",serif;margin:1rem 0 1.8rem;letter-spacing:-.04em}
+svg{height:17%;max-height:116px;filter:drop-shadow(0 0 24px #ff923966)}
+button{background:#ffd898;color:#462312;cursor:pointer;border:0;border-radius:28px;padding:.67em 2.7em;font-weight:700}
+progress{accent-color:#f9bc69;width:clamp(140px,23vw,330px);height:7px}
+small{color:#ebc19e;margin-top:.8em}
+aside,[hidden]{display:none}
+@media(orientation:portrait){aside{display:flex;position:fixed;z-index:2;padding:10vw;gap:1rem;font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="할머니집 아궁이"></canvas>
+<section id="cover">
+<svg viewBox="0 0 96 100" aria-hidden="true"><path fill="#da602c" d="M48 84C7 84 12 51 24 35Q24 48 35 50Q28 30 53 4Q50 28 67 39L73 24C89 58 86 84 48 84Z"/><path fill="#ffc457" d="M48 82Q18 78 38 51L44 61Q52 52 53 30Q82 75 48 82"/><path fill="#fff1be" d="M48 82Q36 78 48 60Q65 80 48 82"/><path d="M12 91L79 80M84 93L16 80" stroke="#b46a41" stroke-width="8" stroke-linecap="round"/></svg>
+<h1>할머니집 아궁이</h1>
+<progress id="bar" max="1" value="0"></progress>
+<button hidden id="enter">마당으로 들어가기</button>
+<small id="status">불쏘시개를 준비하고 있어요</small>
+</section>
+</main>
+<aside>휴대폰을 가로로 돌려 주세요<small>가로 화면에서 집게와 부채를 함께 볼 수 있어요.</small></aside>
+<script src="Build/f7d096ccdc41eaead48da3ee82d53d3d.loader.js"></script>
+<script>
+const canvas = document.querySelector('#game'), button = document.querySelector('#enter');
+const bar = document.querySelector('#bar'), label = document.querySelector('#status');
+function problem(error, message="게임을 열지 못했어요. WebGL 2를 지원하는 브라우저에서 다시 열어 주세요.") {
+  console.error(error);
+  bar.hidden = true;
+  label.textContent = message;
+  button.textContent = "다시 열기";
+  button.hidden = false;
+  button.onclick = () => location.reload();
+}
+if(typeof createUnityInstance!=='function') problem('Missing loader','게임 파일을 불러오지 못했어요. 잠시 후 다시 열어 주세요.');
+else createUnityInstance(canvas,{
+  dataUrl:'Build/02e47ebdee6432228b716103eefde290.data.unityweb',
+  frameworkUrl:'Build/c629e164ccba40f91e5a170beb44e136.framework.js.unityweb',
+  codeUrl:'Build/35301d0d544ebb4aa7bccf13e13e4fee.wasm.unityweb',
+  companyName:"KangJuFamily",
+  productName:"할머니집 아궁이",
+  productVersion:"0.1.0",
+  streamingAssetsUrl:'StreamingAssets',
+  autoSyncPersistentDataPath:true,
+  devicePixelRatio:Math.min(window.devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.35:1.6,1600/Math.max(canvas.clientWidth,1))
+},p=>{bar.value=p;label.textContent='마당을 여는 중  '+Math.round(p*100)+'%';})
+.then(game=>{
+  bar.hidden=true;button.hidden=false;
+  label.textContent='소리가 재생돼요. 편안한 음량으로 맞춰 주세요.';
+  button.onclick=()=>{
+    document.querySelector('#cover').hidden=true;
+    canvas.focus();
+    game.SendMessage("Grandma's Hearth","EnterWeb");
+  };
+  const sync=()=>game.SendMessage("Grandma's Hearth","WebVisibility",document.hidden || matchMedia('(orientation: portrait)').matches ? 0 : 1);
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('resize', sync);
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('pagehide',()=>game.SendMessage("Grandma's Hearth","WebVisibility",0));
+  sync();
+}).catch(error=>problem(error));
+</script>
+</body>
+</html>
