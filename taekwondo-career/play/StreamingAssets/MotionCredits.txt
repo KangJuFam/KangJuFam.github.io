@@ -1,0 +1,13 @@
+돌개 · 태권도 겨루기 동작 출처 / DOLGAE • Motion credits
+
+한국스포츠과학원 (2022), [모션캡쳐] 돌개차기 (기본동작)
+공공누리 제1유형 (출처표시)
+https://www.kogl.or.kr/recommend/recommendDivView.do?division=3D&recommendIdx=54353
+
+돌개차기 시범 중 오른발 회전 구간을 추출해 게임용 캐릭터의 신체 비율과
+경기 속도, 가드, 발차기 높이 및 착지에 맞게 편집했습니다.
+
+Korea Institute of Sport Science (2022), Tornado Kick (Basic Movement).
+Korea Open Government License, Type 1 (Attribution).
+The measured turn has been adapted to the character proportions, timing,
+guard, point of contact and landing of the game.
