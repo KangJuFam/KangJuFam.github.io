@@ -74,7 +74,7 @@ small { font-size: .79rem; color: var(--muted) }
 }
 #modes button {
   flex: 1;
-  font-size: .91rem;
+  font-size: clamp(.78rem, 3.65vw, .91rem);
   min-height: 44px;
   font-weight: bold;
   border-radius: 9px;
@@ -152,7 +152,7 @@ small { font-size: .79rem; color: var(--muted) }
   border-radius: 50%;
   box-shadow: 0 2px 8px #040811aa;
 }
-.card .label { padding: 10px; font-size: .9rem; font-weight: 650; overflow-wrap: anywhere }
+.card .label { padding: 10px; word-break: keep-all; font-size: .9rem; font-weight: 650; overflow-wrap: anywhere }
 .card .label small { color: var(--mint); font-variant-numeric: tabular-nums; margin-right: 5px }
 #viewer {
   height: 100vh;
@@ -264,7 +264,7 @@ small { font-size: .79rem; color: var(--muted) }
   .step { min-height: 46px; padding: 5px }
 }
 </style>
-<script src="catalog.js"></script>
+<script src="catalog.js?v=faces-8"></script>
 </head>
 <body>
 <main id="library">
@@ -273,7 +273,7 @@ small { font-size: .79rem; color: var(--muted) }
     <a href="media/all.mp4" id="reel">▶ 모아보기<small></small></a>
   </header>
   <nav id="modes" aria-label="자료 종류">
-    <button>동작 영상</button><button>게임 화면</button><button>선수별 성장</button>
+    <button>동작 영상</button><button>게임 화면</button><button>선수 성장</button><button id="fixes" hidden>수정 비교</button>
   </nav>
   <nav id="tabs" aria-label="분류"></nav>
   <div id="grid"></div>
@@ -305,7 +305,17 @@ const grid = byId("grid")
 const stage = byId("stage")
 const sections = (window.DOLGAE?.sections || []).filter(s => s.items?.length)
 const modes = byId("modes")
-const modeFor = section => section.items[0].type === "video" ? 0 : section.roster ? 2 : 1
+const modeFor = section => section.review ? 3 : section.items[0].type === "video" ? 0 : section.roster ? 2 : 1
+byId("fixes").hidden = !sections.some(section => section.review)
+// A returning phone may still have the previous art and MP4s in its cache.
+if (window.DOLGAE?.revision) {
+  const version = "?v=" + encodeURIComponent(window.DOLGAE.revision)
+  for (const {items} of sections) for (const item of items) {
+    item.src += version
+    if (item.poster) item.poster += version
+  }
+  byId("reel").href += version
+}
 const entries = sections.flatMap((section, group) =>
   section.items.map((item, index) => ({item, group, index})))
 let active = 0
@@ -341,6 +351,7 @@ function showList(group) {
     card.innerHTML = '<span class="thumb"></span><span class="label"><small></small><span></span></span>'
     const thumb = card.firstChild
     if (item.square) thumb.classList.add("square")
+    if (item.comparison) thumb.style.aspectRatio = "2/3"
     const video = item.type === "video"
     const preview = document.createElement(video && !item.poster ? "video" : "img")
     if (preview.tagName === "VIDEO") {
